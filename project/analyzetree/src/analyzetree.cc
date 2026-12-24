@@ -347,7 +347,7 @@ void plot_v2fit(std::vector<std::vector<double>> v2_fit, int N_bins)
 
 int main(int argc, const char** argv)
 {
-  if(argc<2)
+  if(argc != 6)
   {
     std::cerr << "Usage: " << argv[0] << " <input file name>"
                                       << " <output file name>"

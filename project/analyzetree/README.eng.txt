@@ -1,29 +1,25 @@
-How to install
+Build and run the analysis
 
-LOAD THE ROOT FRAMEWORK:
-source /path_to_install_or_build_dir/bin/thisroot.sh 
+Use Bash, GNU Make, clang++ and CERN ROOT with Minuit. Load ROOT so that root and root-config are on PATH. For a standard ROOT installation, run
 
-COMPILE:
-mkdir exe/
-mkdir exe/object/
-mkdir exe/object/dependencies/
-make exe/analyzetree.exe
-(there is an m32 switch in the makefile, you may need to remove it if your system and your ROOT install are both 64 bit)
+source /path/to/root/bin/thisroot.sh
 
-DATA NEEDED TO RUN:
-download the root datafile (to the same folder)
-https://www.phenix.bnl.gov/phenix/WWW/publish/csanad/analyzetree/data.root
+From project/analyzetree, run
 
-RUN:
-exe/analyzetree.exe <input filename> <output filename> <No. events to analyze>
-e.g
-exe/analyzetree.exe data.root analyzetree.root 1000
+./compilerun.sh 1000
 
-PLOT:
-root.exe -b -q Plot_analyzetree.C\(\"analyzetree.root\",\"figs\") 
+The argument is the maximum event count. Use 0 for all events. The analysis uses 40 bins and reads ../data/data.root and ../data/reactionplane_resolution_rxnp.txt.
 
-RESULTS:
-Plots in the figs folder
+The script builds bin/analyzetree incrementally and prints a new output directory under out/ for each run. It contains data/analyzetree.root and the plots in figs/. Fit plots require at least 100 tracks in the corresponding bin.
+
+To compile without running, use
+
+make -C src
+
+To redraw the three distributions from the archived histograms, run
+
+mkdir -p out/distributions
+root -l -b -q 'plot_analyzetree.C("../data/analyzetree.root","out/distributions")'
 
 A FEW DETAILS ABOUT THE DATA:
 

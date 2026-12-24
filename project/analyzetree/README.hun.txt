@@ -1,29 +1,25 @@
-Installálás
+Fordítás és futtatás
 
-ROOT környezet betöltése:
-source /path_to_install_or_build_dir/bin/thisroot.sh 
+A szükséges eszközök a Bash, a GNU Make, a clang++ és a Minuit könyvtárat tartalmazó CERN ROOT. A root és a root-config parancsnak elérhetőnek kell lennie a PATH keresési útvonalon. Szokásos ROOT-telepítés esetén a környezet betöltése így történik
 
-Fordítás:
-mkdir exe/
-mkdir exe/object/
-mkdir exe/object/dependencies/
-make exe/analyzetree.exe
-(van egy m32 kapcsoló a Makefile-ban, ha a rendszeretek és a ROOT-otok is 64 bites, akkor ezt törölni kell)
+source /path/to/root/bin/thisroot.sh
 
-Futtatáshoz szükséges adatok:
-data.root fájl letöltése/átnevezése (ugyanabba a mappába)
-https://www.phenix.bnl.gov/phenix/WWW/publish/csanad/analyzetree/data.root
+A project/analyzetree könyvtárból futtasd a következő parancsot
 
-Futtatás:
-exe/analyzetree.exe <adatfile neve> <kimenet neve> <vizsgálandó események száma>
-pl:
-exe/analyzetree.exe data.root analyzetree.root 1000
+./compilerun.sh 1000
 
-Ábrázolás
-root.exe -b -q Plot_analyzetree.C\(\"analyzetree.root\",\"figs\") 
+Az argumentum a feldolgozandó események maximális száma. A 0 az összes eseményt jelenti. Az elemzés 40 intervallumot használ. A bemeneti fájlok a ../data/data.root és a ../data/reactionplane_resolution_rxnp.txt.
 
-Eredmény:
-ábrák a figs könyvtárban
+A szkript csak a szükséges fájlokat fordítja újra, majd kiírja az out/ alatt minden futtatáshoz létrehozott új könyvtár nevét. Ide kerül a data/analyzetree.root fájl és a figs/ könyvtár az ábrákkal. Az illesztés ábrája csak akkor készül el, ha az adott intervallumba legalább 100 részecskenyom esik.
+
+Fordítás futtatás nélkül
+
+make -C src
+
+A három eloszlás újrarajzolása az archivált hisztogramokból
+
+mkdir -p out/distributions
+root -l -b -q 'plot_analyzetree.C("../data/analyzetree.root","out/distributions")'
 
 Esemény-jellemzők:
 - Zvertex: az adott ütközés helye a nyalábon belül, azaz az ütközési ponttól +- néhány cm, érdemes megnézni ennek eloszlását

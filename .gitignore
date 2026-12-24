@@ -274,3 +274,7 @@ TSWLatexianTemp*
 
 # Makeindex log files
 *.lpz
+
+/project/analyzetree/bin/
+/project/analyzetree/out/
+/project/figs/phidist.png
